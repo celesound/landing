@@ -95,3 +95,81 @@ body {
   height: 22px;
   display: block;
 }
+
+/* No Context card: a vibe gradient linking to watchnocontext.com. The inline script in index.html
+   moves the gradient; these defaults are its opening vibe (Spooky Date Night). */
+.nc-card {
+  --nc-start: #86000f;
+  --nc-end: #140001;
+  --nc-angle: 180deg;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 350px;
+  padding: 40px;
+  border-radius: 12px;
+  background: linear-gradient(var(--nc-angle), var(--nc-start), var(--nc-end));
+  color: #fff;
+  text-decoration: none;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.nc-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.18);
+}
+
+.nc-card:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 3px;
+}
+
+/* Shrinks to the title's width, so the subtitle can wrap relative to it. */
+.nc-text {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: fit-content;
+}
+
+.nc-title {
+  font-size: clamp(2.5rem, 9cqi, 5.5rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+/* `contain: inline-size` keeps the subtitle from widening .nc-text, so it wraps about a third past
+   the title, as on watchnocontext.com. */
+.nc-subtitle {
+  width: 130%;
+  contain: inline-size;
+  font-size: clamp(1rem, 2.2cqi, 1.375rem);
+  line-height: 1.45;
+  color: rgb(255 255 255 / 0.92);
+}
+
+@media (max-width: 500px) {
+  .nc-card {
+    min-height: 300px;
+    padding: 24px;
+  }
+
+  .nc-subtitle {
+    width: auto;
+    contain: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nc-card {
+    transition: none;
+  }
+
+  .nc-card:hover {
+    transform: none;
+  }
+}
